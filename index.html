@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ananya, Will You Be My Valentine? 💕</title>
+  <title>Shristi, Will You Be My Valentine? 💕</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -309,6 +309,17 @@
       opacity: 0.9;
     }
 
+    .analytics-badge {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: rgba(0,0,0,0.08);
+      border-radius: 0.5rem;
+      font-size: 0.8rem;
+      color: #5c1a4a;
+    }
+    .analytics-badge.visible { display: block; }
+
     /* Modal */
     .modal-overlay {
       position: fixed;
@@ -408,7 +419,7 @@
 
   <div class="container">
     <section class="hero">
-      <h1>Hey Ananya ❤️</h1>
+      <h1>Hey Shristi ❤️</h1>
       <p class="subtext"><span id="typed-text"></span><span class="cursor" id="typed-cursor"></span></p>
       <span class="warning-caption">Warning: Excessive love ahead 🚨</span>
     </section>
@@ -418,7 +429,7 @@
     </section>
 
     <section class="valentine-card">
-      <h2>Ananya, will you be my Valentine? 💕</h2>
+      <h2>Shristi, will you be my Valentine? 💕</h2>
       <div class="buttons-wrap">
         <button type="button" class="btn btn-yes" id="btn-yes">Yes ❤️</button>
         <div class="btn-no-wrapper" id="no-wrapper">
@@ -430,10 +441,13 @@
 
     <section class="hug-section">
       <p>Now come here… I deserve a hug 😌🤗</p>
-      <p class="hug-sub">Ananya, you're my favorite person in the whole world. Always have been. Always will be. 💕</p>
+      <p class="hug-sub">Shristi, you're my favorite person in the whole world. Always have been. Always will be. 💕</p>
     </section>
 
-    
+    <footer>
+      <p>Made with ❤️ for Shristi</p>
+      <p class="analytics-badge" id="analytics-badge"></p>
+    </footer>
   </div>
 
   <audio id="bg-music" preload="auto" loop></audio>
@@ -442,14 +456,47 @@
     <div class="modal">
       <div class="hearts-burst">💥❤️💕💖</div>
       <h3>Yayyy!! I knew it 😍</h3>
-      <p>Ananya, you're officially my Valentine forever. Every day with you feels like the best day. 💍❤️</p>
-      <p class="modal-extra">Ananya, I love you so much. Now come get that hug. 🤗</p>
+      <p>Shristi, you're officially my Valentine forever. Every day with you feels like the best day. 💍❤️</p>
+      <p class="modal-extra">Shristi, I love you so much. Now come get that hug. 🤗</p>
     </div>
   </div>
 
   <script>
+    // Version & analytics for Yes button
+    const PAGE_VERSION = '1.0';
+    const ANALYTICS_KEY = 'shristi_valentine_yes_analytics';
+
+    function recordYesClick() {
+      const payload = {
+        version: PAGE_VERSION,
+        count: 1,
+        lastClickedAt: new Date().toISOString(),
+        userAgent: navigator.userAgent.substring(0, 80)
+      };
+      try {
+        const existing = localStorage.getItem(ANALYTICS_KEY);
+        const data = existing ? JSON.parse(existing) : { version: PAGE_VERSION, totalClicks: 0, clicks: [] };
+        data.totalClicks = (data.totalClicks || 0) + 1;
+        data.clicks = data.clicks || [];
+        data.clicks.push({
+          at: payload.lastClickedAt,
+          version: payload.version,
+          userAgent: payload.userAgent
+        });
+        // Keep last 50 clicks to avoid huge storage
+        if (data.clicks.length > 50) data.clicks = data.clicks.slice(-50);
+        localStorage.setItem(ANALYTICS_KEY, JSON.stringify(data));
+        if (typeof gtag === 'function') {
+          gtag('event', 'valentine_yes_click', { version: PAGE_VERSION, total_clicks: data.totalClicks });
+        }
+        console.log('[Shristi Valentine] Yes clicked — version:', PAGE_VERSION, '| total clicks:', data.totalClicks);
+      } catch (e) {
+        console.warn('[Shristi Valentine] Analytics save failed', e);
+      }
+    }
+
     // Typing animation
-    const subtext = "Ananya, I promise this page is cuter than me… maybe. 😌";
+    const subtext = "Shristi, I promise this page is cuter than me… maybe. 😌";
     const typedEl = document.getElementById('typed-text');
     const cursorEl = document.getElementById('typed-cursor');
 
@@ -484,7 +531,7 @@
       "Life before you: meh. Life with you: WOW. ✨",
       "You're the best thing that ever happened to me. 💕",
       "My favorite view is you. No really. 😌",
-      "Ananya, I love you more than words can say. (So I made this page.) 💖",
+      "Shristi, I love you more than words can say. (So I made this page.) 💖",
       "Every moment with you is my favorite moment. ❤️"
     ];
     let msgIndex = 0;
@@ -587,10 +634,11 @@
     }
 
     const bgMusic = document.getElementById('bg-music');
-    bgMusic.src = 'romantic-music.mp3'; // optional: add this file to play on YES
+    bgMusic.src = 'yes-music.mp3'; // plays when Yes is clicked
 
     btnYes.addEventListener('click', function handleYes(e) {
       e.stopPropagation();
+      recordYesClick();
       modal.classList.add('show');
       fireConfetti();
       heartBurst();
@@ -603,6 +651,27 @@
     modal.addEventListener('click', (e) => {
       if (e.target === modal) modal.classList.remove('show');
     });
+
+    // Show analytics in footer when URL has ?showAnalytics=1
+    (function showAnalyticsIfRequested() {
+      if (!window.location.search.includes('showAnalytics=1')) return;
+      try {
+        const raw = localStorage.getItem(ANALYTICS_KEY);
+        const badge = document.getElementById('analytics-badge');
+        if (!badge) return;
+        if (!raw) {
+          badge.textContent = 'Yes button clicks: 0 (version ' + PAGE_VERSION + ')';
+        } else {
+          const data = JSON.parse(raw);
+          const total = data.totalClicks || 0;
+          const last = (data.clicks && data.clicks.length) ? data.clicks[data.clicks.length - 1] : null;
+          let text = 'Yes button clicks: ' + total + ' (version ' + (data.version || PAGE_VERSION) + ')';
+          if (last && last.at) text += ' · Last: ' + new Date(last.at).toLocaleString();
+          badge.textContent = text;
+        }
+        badge.classList.add('visible');
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
