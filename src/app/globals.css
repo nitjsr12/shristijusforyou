@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body antialiased overflow-x-hidden;
+  }
+
+  ::selection {
+    @apply bg-rose-400/30 text-rose-900;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/40 backdrop-blur-xl border border-white/50 shadow-xl;
+  }
+
+  .dark .glass {
+    @apply bg-white/5 border-white/10 shadow-2xl shadow-black/20;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl md:rounded-3xl p-5 md:p-7;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 bg-clip-text text-transparent;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 pt-8 pb-10 md:pt-10 md:pb-12 scroll-mt-14;
+  }
+
+  .section-hero {
+    @apply relative min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-6 pt-14 pb-8 md:pt-16 md:pb-10 overflow-hidden;
+  }
+
+  .section-full {
+    @apply relative min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-6 py-10 md:py-12 overflow-hidden scroll-mt-14;
+  }
+
+  .animated-gradient-bg {
+    background: linear-gradient(
+      -45deg,
+      #fff1f3,
+      #ffe4e8,
+      #fecdd6,
+      #fda4b4,
+      #fff1f3
+    );
+    background-size: 400% 400%;
+    animation: gradient-shift 12s ease infinite;
+  }
+
+  .dark .animated-gradient-bg {
+    background: linear-gradient(
+      -45deg,
+      #1a0a0f,
+      #2d0f1a,
+      #1f0a14,
+      #3d1020,
+      #1a0a0f
+    );
+    background-size: 400% 400%;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-heart-beat {
+  animation: heart-beat 1.2s ease-in-out infinite;
+}

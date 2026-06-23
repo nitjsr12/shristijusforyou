@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fecdd6"/>
+      <stop offset="100%" style="stop-color:#fda4af"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <text x="200" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#be123c">Shriti</text>
+  <text x="200" y="230" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#9f1239">Replace with her photo</text>
+  <text x="200" y="280" text-anchor="middle" font-size="48">❤️</text>
+</svg>
